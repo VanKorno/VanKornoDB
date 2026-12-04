@@ -5,7 +5,6 @@ import android.database.sqlite.SQLiteDatabase
 import com.vankorno.vankornodb.api.Dbh
 import com.vankorno.vankornodb.core.dsl.MiniDslTable
 
-
 /** Deletes rows matching [where]. An empty predicate deletes every row.
  */
 fun <W> Dbh.deleteRows(                                                   table: MiniDslTable<*, W>,
@@ -63,7 +62,7 @@ fun Dbh.deleteFirstRow(                                                   table:
     db.deleteFirstRow(table)
 }
 
-fun SQLiteDatabase.deleteFirstRow(                                         table: MiniDslTable<*, *>
+fun SQLiteDatabase.deleteFirstRow(                                        table: MiniDslTable<*, *>
 ) {
     delete(table.name, "ROWID = (SELECT ROWID FROM ${table.name} ORDER BY ROWID ASC LIMIT 1)", null)
 }
@@ -78,7 +77,7 @@ fun Dbh.deleteLastRow(                                                    table:
     db.deleteLastRow(table)
 }
 
-fun SQLiteDatabase.deleteLastRow(                                          table: MiniDslTable<*, *>
+fun SQLiteDatabase.deleteLastRow(                                         table: MiniDslTable<*, *>
 ) {
     delete(table.name, "ROWID = (SELECT ROWID FROM ${table.name} ORDER BY ROWID DESC LIMIT 1)", null)
 }
@@ -93,7 +92,7 @@ fun Dbh.clearTable(                                                       table:
     db.clearTable(table)
 }
 
-fun SQLiteDatabase.clearTable(                                             table: MiniDslTable<*, *>
+fun SQLiteDatabase.clearTable(                                            table: MiniDslTable<*, *>
 ) { delete(table.name, null, null) }
 
 
@@ -106,7 +105,7 @@ fun Dbh.clearTables(                                               tables: List<
     db.clearTables(tables)
 }
 
-fun SQLiteDatabase.clearTables(                                     tables: List<MiniDslTable<*, *>>
+fun SQLiteDatabase.clearTables(                                    tables: List<MiniDslTable<*, *>>
 ) { tables.forEach { clearTable(it) } }
 
 
