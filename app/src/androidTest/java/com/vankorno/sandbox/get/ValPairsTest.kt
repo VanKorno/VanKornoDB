@@ -9,6 +9,8 @@ import com.vankorno.vankornodb.api.DbRuntime.dbh
 import com.vankorno.vankornodb.delete.clearTable
 import com.vankorno.vankornodb.get.getPair
 import com.vankorno.vankornodb.get.getPairs
+import com.vankorno.vankornodb.get.id.getPairById
+import com.vankorno.vankornodb.get.id.getPairsByIds
 import com.vankorno.vankornodb.newTable.createTable
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -53,6 +55,19 @@ class ValPairsTest : BaseAndroidTest() {
     
     
     @Test
+    fun getPairByIdTest() {
+        val pair: Pair<Long, String>? = dbh.getPairById(
+            3L,
+            Table.colPair { Id to Name },
+        )
+        
+        assertNotNull(pair)
+        assertEquals(3L, pair!!.first)
+        assertEquals("Item 3", pair.second)
+    }
+    
+    
+    @Test
     fun getPairReturnsNullWhenNoMatch() {
         val pair: Pair<Long, String>? = dbh.getPair(
             Table.colPair { Id to Name },
@@ -73,6 +88,21 @@ class ValPairsTest : BaseAndroidTest() {
         assertEquals(5, pairs.size)
         assertEquals(1L to "Item 1", pairs[0])
         assertEquals(5L to "Item 5", pairs[4])
+    }
+    
+    
+    @Test
+    fun getPairsByIdsTest() {
+        val pairs: List<Pair<Long, String>> = dbh.getPairsByIds(
+            listOf(1L, 3L, 5L),
+            Table.colPair { Id to Name },
+            orderBy = { Id.by() },
+        )
+        
+        assertEquals(3, pairs.size)
+        assertEquals(1L to "Item 1", pairs[0])
+        assertEquals(3L to "Item 3", pairs[1])
+        assertEquals(5L to "Item 5", pairs[2])
     }
     
     
