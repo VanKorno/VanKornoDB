@@ -32,10 +32,11 @@ fun <W> raw(sql: String): SelectExpr<W, Nothing> = RawExpr(sql)
 
 open class TableColumns<
     W, O : OrderDsl<W, O>, X : ExtraDsl<W>, out C : TypedColumn<*>
-    > internal constructor(                     internal val table: DslTable<*, W, O, X>,
-                                            internal val selectors: Array<out ColumnSelector<W, C>>,
-                           @PublishedApi internal val defaultOrder: O.()->Unit = {},
-                                         internal val defaultLimit: Int? = null,
+    > @PublishedApi internal constructor(
+                                 @PublishedApi internal val table: DslTable<*, W, O, X>,
+                             @PublishedApi internal val selectors: Array<out ColumnSelector<W, C>>,
+                          @PublishedApi internal val defaultOrder: O.()->Unit = {},
+                          @PublishedApi internal val defaultLimit: Int? = null,
 ) {
     internal fun extraWithLimit(                                                 extra: X.()->Unit
     ): X.()->Unit {
@@ -102,10 +103,10 @@ open class TableColumns<
 
 class TableColumn<
     W, O : OrderDsl<W, O>, X : ExtraDsl<W>, out C : TypedColumn<*>
-    > internal constructor(                                             table: DslTable<*, W, O, X>,
-                                                        internal val selector: ColumnSelector<W, C>,
-                                                                 defaultOrder: O.()->Unit = {},
-                                                                 defaultLimit: Int? = null,
+    > @PublishedApi internal constructor(                              table: DslTable<*, W, O, X>,
+                                         @PublishedApi internal val selector: ColumnSelector<W, C>,
+                                                                defaultOrder: O.()->Unit = {},
+                                                                defaultLimit: Int? = null,
 ) : TableColumns<W, O, X, C>(
     table, arrayOf(selector), defaultOrder, defaultLimit
 ) {
@@ -141,6 +142,56 @@ class TableColumn<
     override fun orderIf(                            condition: Boolean,
                                                          field: W.()->Field<W, AscendingColumn<*>>,
     ): TableColumn<W, O, X, C> =
+        if (condition) orderBy(field) else this
+}
+
+
+class TableColPair<
+    W, O : OrderDsl<W, O>, X : ExtraDsl<W>, A, B
+    > @PublishedApi internal constructor(                 table: DslTable<*, W, O, X>,
+                           @PublishedApi internal val selectorA: ColumnSelector<W, TypedColumn<A>>,
+                           @PublishedApi internal val selectorB: ColumnSelector<W, TypedColumn<B>>,
+                                                   defaultOrder: O.()->Unit = {},
+                                                   defaultLimit: Int? = null,
+) : TableColumns<W, O, X, TypedColumn<*>>(
+    table, arrayOf(selectorA, selectorB), defaultOrder, defaultLimit
+) {
+    override fun limit(                                                          count: Int
+    ): TableColPair<W, O, X, A, B> =
+        TableColPair(table, selectorA, selectorB, defaultOrder, count)
+    
+    
+    override fun orderBy(                                field: W.()->Field<W, AscendingColumn<*>>
+    ): TableColPair<W, O, X, A, B> = TableColPair(
+        table = table,
+        selectorA = selectorA,
+        selectorB = selectorB,
+        defaultOrder = fieldOrder(descending = false, selector = field),
+        defaultLimit = defaultLimit
+    )
+    
+    
+    override fun orderFlip(                              field: W.()->Field<W, AscendingColumn<*>>
+    ): TableColPair<W, O, X, A, B> = TableColPair(
+        table = table,
+        selectorA = selectorA,
+        selectorB = selectorB,
+        defaultOrder = fieldOrder(descending = true, selector = field),
+        defaultLimit = defaultLimit
+    )
+    
+    
+    override fun orderById(): TableColPair<W, O, X, A, B> =
+        TableColPair(table, selectorA, selectorB, { Id.by() }, defaultLimit)
+    
+    
+    override fun orderByIdFlipped(): TableColPair<W, O, X, A, B> =
+        TableColPair(table, selectorA, selectorB, { Id.flip() }, defaultLimit)
+    
+    
+    override fun orderIf(                            condition: Boolean,
+                                                         field: W.()->Field<W, AscendingColumn<*>>,
+    ): TableColPair<W, O, X, A, B> =
         if (condition) orderBy(field) else this
 }
 
@@ -212,12 +263,12 @@ open class DslTable<
     W,
     O : OrderDsl<W, O>,
     X : ExtraDsl<W>
-    > internal constructor(                                              info: I,
-                                                                      factory: (DslContext<W>)->W,
-                                                     private val orderFactory: (W)->O,
-                                                     private val extraFactory: (W)->X,
-                                                      internal val tableOrder: (O.()->Unit)? = null,
-                                                       private val tableLimit: Int? = null,
+    > internal constructor(                                             info: I,
+                                                                     factory: (DslContext<W>)->W,
+                                                    private val orderFactory: (W)->O,
+                                                    private val extraFactory: (W)->X,
+                                                     internal val tableOrder: (O.()->Unit)? = null,
+                                                      private val tableLimit: Int? = null,
 ) : MiniDslTable<I, W>(info, factory) {
     
     /** Returns a table whose reads use [count] as their default row limit.
@@ -260,6 +311,14 @@ open class DslTable<
     ): TableColumn<W, O, X, C> {
         val selected = selectionScope().block()
         return TableColumn(this, selector = { selected })
+    }
+    
+    
+    fun <A, B> colPair(
+                   block: W.()->Pair<SelectExpr<W, TypedColumn<A>>, SelectExpr<W, TypedColumn<B>>>
+    ): TableColPair<W, O, X, A, B> {
+        val (first, second) = selectionScope().block()
+        return TableColPair(this, selectorA = { first }, selectorB = { second })
     }
     
     
@@ -340,11 +399,11 @@ class FullDslTable<
     O : OrderDsl<W, O>,
     X : ExtraDsl<W>,
     S : SetDsl<W>
-    > internal constructor(                                                info: I,
-                                                                          where: (DslContext<W>)->W,
-                                                                          order: (W)->O,
-                                                                          extra: (W)->X,
-                                                        internal val setFactory: (W)->S,
+    > internal constructor(                                               info: I,
+                                                                         where: (DslContext<W>)->W,
+                                                                         order: (W)->O,
+                                                                         extra: (W)->X,
+                                                       internal val setFactory: (W)->S,
 ) : DslTable<I, W, O, X>(info, where, order, extra)
 
 
