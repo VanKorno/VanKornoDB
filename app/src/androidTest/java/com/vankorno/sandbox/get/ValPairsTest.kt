@@ -53,6 +53,17 @@ class ValPairsTest : BaseAndroidTest() {
     
     
     @Test
+    fun getPairReturnsNullWhenNoMatch() {
+        val pair: Pair<Long, String>? = dbh.getPair(
+            Table.colPair { Id to Name },
+            where = { Id equal 99L },
+        )
+        
+        assertNull(pair)
+    }
+    
+    
+    @Test
     fun getPairsWithColPair() {
         val pairs: List<Pair<Long, String>> = dbh.getPairs(
             Table.colPair { Id to Name },
@@ -66,62 +77,9 @@ class ValPairsTest : BaseAndroidTest() {
     
     
     @Test
-    fun getPairWithTwoColumns() {
-        val pair: Pair<Long, String>? = dbh.getPair(
-            Table.col { Id },
-            Table.col { Name },
-            where = { Id equal 2L },
-        )
-        
-        assertNotNull(pair)
-        assertEquals(2L, pair!!.first)
-        assertEquals("Item 2", pair.second)
-    }
-    
-    
-    @Test
-    fun getPairWithTableColumns() {
-        val pair: Pair<String, Int>? = dbh.getPair(
-            Table.columns { Name then Int1 },
-            where = { Id equal 3L },
-        )
-        
-        assertNotNull(pair)
-        assertEquals("Item 3", pair!!.first)
-        assertEquals(30, pair.second)
-    }
-    
-    
-    @Test
-    fun getPairReturnsNullWhenNoMatch() {
-        val pair: Pair<Long, String>? = dbh.getPair(
-            Table.col { Id },
-            Table.col { Name },
-            where = { Id equal 99L },
-        )
-        
-        assertNull(pair)
-    }
-    
-    
-    @Test
-    fun getPairsWithTwoColumns() {
-        val pairs: List<Pair<Long, String>> = dbh.getPairs(
-            Table.col { Id },
-            Table.col { Name },
-            orderBy = { Id.by() },
-        )
-        
-        assertEquals(5, pairs.size)
-        assertEquals(1L to "Item 1", pairs[0])
-        assertEquals(5L to "Item 5", pairs[4])
-    }
-    
-    
-    @Test
-    fun getPairsWithTableColumnsAndWhere() {
+    fun getPairsWithColPairAndWhere() {
         val pairs: List<Pair<String, Int>> = dbh.getPairs(
-            Table.columns { Name then Int1 },
+            Table.colPair { Name to Int1 },
             orderBy = { Int1.by() },
             where = { Int1 greater 20 },
         )
@@ -136,8 +94,7 @@ class ValPairsTest : BaseAndroidTest() {
     @Test
     fun getPairsReturnsEmptyListWhenNoMatch() {
         val pairs: List<Pair<Long, String>> = dbh.getPairs(
-            Table.col { Id },
-            Table.col { Name },
+            Table.colPair { Id to Name },
             where = { Int1 greater 999 },
         )
         
