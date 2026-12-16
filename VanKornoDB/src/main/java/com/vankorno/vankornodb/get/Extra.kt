@@ -70,7 +70,7 @@ private fun SQLiteDatabase.tableNames(                                    intern
     val filter = "(name LIKE ? OR name IN (?, ?))"
     val predicate = if (internalTables) filter else "NOT $filter"
     val sql = "SELECT name FROM $TABLE_Master WHERE type=? AND $predicate ORDER BY $RowID"
-    return rawQuery(sql, arrayOf(DbTypeTable, "sqlite_%", TABLE_AndroidMetadata, TABLE_EntityVersions)).use { cursor ->
+    return rawQuery(sql, arrayOf(DbTypeTable, "sqlite_%", TABLE_AndroidMetadata, EntityVersionTableName)).use { cursor ->
         buildList {
             while (cursor.moveToNext())
                 add(cursor.getString(0))

@@ -14,7 +14,7 @@ class MiscQueryBuilderTest {
             where = {
                 Type equal DbTypeTable
                 and { Name notLike "sqlite_%" }
-                and { Name.notEqualAny(listOf(TABLE_AndroidMetadata, TABLE_EntityVersions)) }
+                and { Name.notEqualAny(listOf(TABLE_AndroidMetadata, EntityVersionTableName)) }
             },
             orderBy = { raw(_Name) }
         ).query

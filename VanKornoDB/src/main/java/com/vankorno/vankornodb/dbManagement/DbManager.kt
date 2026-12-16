@@ -7,12 +7,11 @@ import android.database.sqlite.SQLiteOpenHelper
 import com.vankorno.vankornodb.add.addEntity
 import com.vankorno.vankornodb.api.DbEntity
 import com.vankorno.vankornodb.api.DbLock
-import com.vankorno.vankornodb.core.data.DbConstants.TABLE_EntityVersions
+import com.vankorno.vankornodb.core.data.DbConstants.EntityVersionTableName
 import com.vankorno.vankornodb.dbManagement.data.BaseEntityMeta
 import com.vankorno.vankornodb.dbManagement.data.TableInfo
 import com.vankorno.vankornodb.dbManagement.migration.data.EntityVersion
-import com.vankorno.vankornodb.dbManagement.migration.data.TEntityVersions
-import com.vankorno.vankornodb.dbManagement.migration.data._TTTEntityVersion
+import com.vankorno.vankornodb.dbManagement.migration.data.EntityVersionTable
 import com.vankorno.vankornodb.delete.deleteRows
 import com.vankorno.vankornodb.get.getColStrings
 import com.vankorno.vankornodb.get.hasRows
@@ -124,7 +123,7 @@ abstract class DbManager(         dbName: String,
             dLog("onCreate runs")
         // endregion
         lock.withLock {
-            db.createTable(_TTTEntityVersion)
+            db.createTable(EntityVersionTable)
             ensureDbStructure(db)
             
             runOnCreate(db)
@@ -181,7 +180,7 @@ abstract class DbManager(         dbName: String,
         versionTableHandled = true
         ensureEnttVerTableExists(db)
         
-        val empty = db.isTableEmpty(TABLE_EntityVersions)
+        val empty = db.isTableEmpty(EntityVersionTableName)
         
         if (empty) {
             // region LOG
@@ -200,8 +199,8 @@ abstract class DbManager(         dbName: String,
     
     private fun ensureEnttVerTableExists(                                        db: SQLiteDatabase
     ) {
-        if (!db.tableExists(TABLE_EntityVersions)) {
-            db.createTable(_TTTEntityVersion)
+        if (!db.tableExists(EntityVersionTableName)) {
+            db.createTable(EntityVersionTable)
         }
     }
     
@@ -209,7 +208,7 @@ abstract class DbManager(         dbName: String,
     ) {
         for (meta in entityMeta) {
             db.addEntity(
-                TEntityVersions,
+                EntityVersionTable,
                 EntityVersion(meta.dbRowName, meta.currVersion)
             )
         }
@@ -217,14 +216,14 @@ abstract class DbManager(         dbName: String,
     
     private fun cleanupVersionTable(                                             db: SQLiteDatabase
     ) {
-        val allNames = db.getColStrings(TEntityVersions.col { Name })
+        val allNames = db.getColStrings(EntityVersionTable.col { Name })
         if (allNames.isEmpty()) return //\/\/\/\/\/\
         
         val namesToDelete = allNames.filter { name ->
             entityMeta.none { meta -> meta.dbRowName == name }
         }
         for (name in namesToDelete) {
-            db.deleteRows(TEntityVersions) { Name equal name }
+            db.deleteRows(EntityVersionTable) { Name equal name }
         }
     }
     
@@ -232,21 +231,15 @@ abstract class DbManager(         dbName: String,
     ) {
         for (meta in entityMeta) {
             val dbName = meta.dbRowName
-            val rowExists = db.hasRows(TEntityVersions) { Name equal dbName }
+            val rowExists = db.hasRows(EntityVersionTable) { Name equal dbName }
             if (rowExists)
                 continue //\/\/\
             
             db.addEntity(
-                TEntityVersions,
+                EntityVersionTable,
                 EntityVersion(dbName, meta.currVersion)
             )
         }
     }
-    
-    
-    
-    
-    
-    
     
 }

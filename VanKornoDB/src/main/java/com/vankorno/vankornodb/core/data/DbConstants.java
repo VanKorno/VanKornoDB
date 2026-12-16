@@ -18,7 +18,7 @@ public class DbConstants { // TODO Remake, make internal, clean up
         
         // =====================  Internal tables:  =====================
         
-        TABLE_EntityVersions = "EntityVersions",
+        EntityVersionTableName = "EntityVersions",
         EntityVersion = "version",
         
         TABLE_AndroidMetadata = "android_metadata",

@@ -4,7 +4,7 @@ package com.vankorno.vankornodb.dbManagement.migration
 import android.database.sqlite.SQLiteDatabase
 import com.vankorno.vankornodb.api.migrateMultiStep
 import com.vankorno.vankornodb.core.data.DbConstants.EntityVersion
-import com.vankorno.vankornodb.core.data.DbConstants.TABLE_EntityVersions
+import com.vankorno.vankornodb.core.data.DbConstants.EntityVersionTableName
 import com.vankorno.vankornodb.core.data.DbConstants._Name
 import com.vankorno.vankornodb.dbManagement.data.BaseEntityMeta
 import com.vankorno.vankornodb.get.noty.getIntNoty
@@ -36,7 +36,7 @@ abstract class DbMigratorInternal(                               val db: SQLiteD
      */
     fun migrateSingleTableEntity(                                        entityMeta: BaseEntityMeta
     ) {
-        val oldVer = db.getIntNoty(TABLE_EntityVersions, EntityVersion, _Name, entityMeta.dbRowName)
+        val oldVer = db.getIntNoty(EntityVersionTableName, EntityVersion, _Name, entityMeta.dbRowName)
         val newVer = entityMeta.currVersion
         val table = entityMeta.limitedToTable ?: return //\/\/\
         if (oldVer < 1 || newVer < 1) {
@@ -51,7 +51,7 @@ abstract class DbMigratorInternal(                               val db: SQLiteD
         // endregion
         db.migrateMultiStep(table, oldVer, entityMeta)
         
-        db.setNoty(newVer, TABLE_EntityVersions, EntityVersion, _Name, entityMeta.dbRowName)
+        db.setNoty(newVer, EntityVersionTableName, EntityVersion, _Name, entityMeta.dbRowName)
     }
     
     
@@ -73,7 +73,7 @@ abstract class DbMigratorInternal(                               val db: SQLiteD
         // region LOG
             dLog("migrateTables(): Migrating tables that use the $dbRowName entity...")
         // endregion
-        val oldVer = db.getIntNoty(TABLE_EntityVersions, EntityVersion, _Name, dbRowName)
+        val oldVer = db.getIntNoty(EntityVersionTableName, EntityVersion, _Name, dbRowName)
         val newVer = entityMeta.currVersion
         if (oldVer < 1 || newVer < 1) {
             // region LOG
@@ -88,7 +88,7 @@ abstract class DbMigratorInternal(                               val db: SQLiteD
         // region LOG
             dLog("migrateTables(): Finished migrating $dbRowName tables. Setting the new entity version ($newVer)...")
         // endregion
-        db.setNoty(newVer, TABLE_EntityVersions, EntityVersion, _Name, dbRowName)
+        db.setNoty(newVer, EntityVersionTableName, EntityVersion, _Name, dbRowName)
     }
     
     

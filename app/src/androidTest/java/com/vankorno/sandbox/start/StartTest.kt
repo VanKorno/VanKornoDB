@@ -4,7 +4,7 @@ import androidx.test.filters.MediumTest
 import com.vankorno.sandbox.BaseAndroidTest
 import com.vankorno.sandbox._entities.EntityMeta
 import com.vankorno.vankornodb.api.DbRuntime.dbh
-import com.vankorno.vankornodb.core.data.DbConstants.TABLE_EntityVersions
+import com.vankorno.vankornodb.core.data.DbConstants.EntityVersionTableName
 import com.vankorno.vankornodb.dbManagement.migration.data.EntityVersion
 import com.vankorno.vankornodb.dbManagement.migration.data._EntityVersion
 import com.vankorno.vankornodb.get.getFirstEntity
@@ -13,14 +13,14 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-private val VersionsTable = _EntityVersion.tableNamed(TABLE_EntityVersions)
+private val VersionsTable = _EntityVersion.tableNamed(EntityVersionTableName)
 
 @MediumTest
 class StartTest() : BaseAndroidTest() {
     
     @Test
     fun versionTableCreated() {
-        assertTrue(dbh.tableExists(TABLE_EntityVersions))
+        assertTrue(dbh.tableExists(EntityVersionTableName))
     }
     
     @Test
