@@ -59,7 +59,7 @@ fun <
     X : ExtraDsl<W>
     > Dbh.getIDs(                                                       table: DslTable<*, W, O, X>,
                                                                       orderBy: O.()->Unit = {},
-                                                                        where: W.()->Unit,
+                                                                        where: W.()->Unit = {},
 ): List<Long> = read(emptyList(), "getIDs") { db ->
     db.getIDs(table, orderBy, where)
 }
@@ -70,29 +70,8 @@ fun <
     X : ExtraDsl<W>
     > SQLiteDatabase.getIDs(                                            table: DslTable<*, W, O, X>,
                                                                       orderBy: O.()->Unit = {},
-                                                                        where: W.()->Unit,
+                                                                        where: W.()->Unit = {},
 ): List<Long> = getColLongs(table.col{ Id }, orderBy, where = where)
-
-
-
-
-fun <
-    W : WhereDsl<W>,
-    O : OrderDsl<W, O>,
-    X : ExtraDsl<W>
-    > Dbh.getAllIDs(                                                    table: DslTable<*, W, O, X>,
-                                                                      orderBy: O.()->Unit = {},
-): List<Long> = read(emptyList(), "getAllIDs") { db ->
-    db.getAllIDs(table, orderBy)
-}
-
-fun <
-    W : WhereDsl<W>,
-    O : OrderDsl<W, O>,
-    X : ExtraDsl<W>
-    > SQLiteDatabase.getAllIDs(                                         table: DslTable<*, W, O, X>,
-                                                                      orderBy: O.()->Unit = {},
-): List<Long> = getColLongs(table.col{ Id }, orderBy)
 
 
 

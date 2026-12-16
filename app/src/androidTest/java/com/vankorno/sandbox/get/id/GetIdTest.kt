@@ -10,7 +10,6 @@ import com.vankorno.vankornodb.add.addEntities
 import com.vankorno.vankornodb.api.DbRuntime.dbh
 import com.vankorno.vankornodb.delete.clearTable
 import com.vankorno.vankornodb.delete.deleteRows
-import com.vankorno.vankornodb.get.id.getAllIDs
 import com.vankorno.vankornodb.get.id.getIDs
 import com.vankorno.vankornodb.get.id.getId
 import com.vankorno.vankornodb.get.id.getLastId
@@ -113,29 +112,29 @@ class GetIdTest {
         dbh.getLabRats(GetAllIDsTable.name)
 
         // Default ascending order
-        val allIds = dbh.getAllIDs(GetAllIDsTable)
+        val allIds = dbh.getIDs(GetAllIDsTable)
         assertEquals((1L..ratQuant).toList(), allIds)
 
         // Explicit descending order
-        val allIdsDesc = dbh.getAllIDs(GetAllIDsTable, orderBy = { Id.flip() })
+        val allIdsDesc = dbh.getIDs(GetAllIDsTable, orderBy = { Id.flip() })
         assertEquals((ratQuant downTo 1L).toList(), allIdsDesc)
 
         // Add an extra row and verify
         val extraId = 51L
         dbh.addEntities(GetAllIDsTable, listOf(TestEntity(extraId, "Lab rat 51", extraId)))
-        val updatedAllIds = dbh.getAllIDs(GetAllIDsTable)
+        val updatedAllIds = dbh.getIDs(GetAllIDsTable)
         assertEquals((1L..extraId).toList(), updatedAllIds)
 
         // Delete specific rows and verify
         dbh.deleteRows(GetAllIDsTable) { Id.equalAnyOf(2L, 4L) }
-        val remainingIds = dbh.getAllIDs(GetAllIDsTable)
+        val remainingIds = dbh.getIDs(GetAllIDsTable)
         assertEquals(49, remainingIds.size)
         assertFalse(remainingIds.contains(2L))
         assertFalse(remainingIds.contains(4L))
 
         // Empty table
         dbh.clearTable(GetAllIDsTable)
-        val emptyAllIds = dbh.getAllIDs(GetAllIDsTable)
+        val emptyAllIds = dbh.getIDs(GetAllIDsTable)
         assertTrue(emptyAllIds.isEmpty())
     }
 }
