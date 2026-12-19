@@ -1,11 +1,11 @@
 /* SPDX-License-Identifier: MPL-2.0 */
 package com.vankorno.vankornodb.core.data
 
-class Subquery(
-                                 val query: String,
-                                  val args: Array<String> = emptyArray(),
+class Subquery(                                             val query: String,
+                                                             val args: Array<String> = emptyArray(),
 ) {
-    override fun equals(other: Any?): Boolean {
+    override fun equals(                                                         other: Any?
+    ): Boolean {
         if (this === other) return true //\/\/\/\/\/\
         if (other !is Subquery) return false //\/\/\/\/\/\
         return query == other.query && args.contentEquals(other.args)
