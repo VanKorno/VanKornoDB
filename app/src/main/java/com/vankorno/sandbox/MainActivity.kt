@@ -18,8 +18,8 @@ import com.vankorno.sandbox._vm.VmShared
 import com.vankorno.vankornodb.api.DbRuntime.dbh
 import com.vankorno.vankornodb.get.tableExists
 import com.vankorno.vankornodb.newTable.createTable
-import com.vankorno.vankornohelpers.LibMisc
-import com.vankorno.vankornohelpers.LibUI
+import com.vankorno.vankornohelpers.makeToast
+import com.vankorno.vankornohelpers.setWindowBackgroundColor
 import com.vankorno.vankornohelpers.values.LibGlobals.actExists
 import com.vankorno.vankornohelpers.values.LibGlobals.actPaused
 import com.vankorno.vankornohelpers.values.LibGlobals.actRunning
@@ -45,7 +45,7 @@ class MainActivity : ComponentActivity() {
         
         enableEdgeToEdge()
         
-        LibUI().setWindowBackgroundColor(this, AppColor.Background.argb)
+        setWindowBackgroundColor(this, AppColor.Background.argb)
         
         vm = ViewModelProvider(this)[VmShared::class.java]
         
@@ -103,8 +103,8 @@ class MainActivity : ComponentActivity() {
     private fun initLibLambdas() {
         minimizeApp = { finishAffinity() }
         
-        longToast = { LibMisc().makeToast(this, it, Toast.LENGTH_LONG) }
-        shortToast = { LibMisc().makeToast(this, it, Toast.LENGTH_SHORT) }
+        longToast = { makeToast(this, it, Toast.LENGTH_LONG) }
+        shortToast = { makeToast(this, it, Toast.LENGTH_SHORT) }
     }
     
     
