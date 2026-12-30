@@ -1,6 +1,8 @@
 /* SPDX-License-Identifier: MPL-2.0 */
 package com.vankorno.vankornodb.core.dsl
 
+import com.vankorno.vankornodb.core.data.ColumnSelector
+import com.vankorno.vankornodb.core.data.Field
 import com.vankorno.vankornodb.dbManagement.data.AscendingColumn
 import com.vankorno.vankornodb.dbManagement.data.TypedColumn
 
@@ -37,8 +39,8 @@ open class TableColumns<
         }
     
     
-    internal fun fieldOrder(                        descending: Boolean,
-                                                      selector: W.()->Field<W, AscendingColumn<*>>,
+    internal fun fieldOrder(                       descending: Boolean,
+                                                     selector: W.()-> Field<W, AscendingColumn<*>>,
     ): O.()->Unit {
         val field = table.selectionScope().selector()
         return if (descending) ({ field.flip() }) else ({ field.by() })
@@ -47,7 +49,7 @@ open class TableColumns<
     
     /** Returns a new selection ordered by ascending [field] unless the query supplies its own order.
     */
-    open fun orderBy(                                    field: W.()->Field<W, AscendingColumn<*>>
+    open fun orderBy(                                   field: W.()-> Field<W, AscendingColumn<*>>
     ): TableColumns<W, O, X, C> = TableColumns(
         table = table,
         selectors = selectors,
@@ -58,7 +60,7 @@ open class TableColumns<
     
     /** Returns a new selection ordered by descending [field] unless the query supplies its own order.
     */
-    open fun orderFlip(                                  field: W.()->Field<W, AscendingColumn<*>>
+    open fun orderFlip(                                 field: W.()-> Field<W, AscendingColumn<*>>
     ): TableColumns<W, O, X, C> = TableColumns(
         table = table,
         selectors = selectors,
@@ -81,8 +83,8 @@ open class TableColumns<
     
     /** Returns a new selection ordered by [field] if [condition] is true.
     */
-    open fun orderIf(                                condition: Boolean,
-                                                         field: W.()->Field<W, AscendingColumn<*>>,
+    open fun orderIf(                               condition: Boolean,
+                                                        field: W.()-> Field<W, AscendingColumn<*>>,
     ): TableColumns<W, O, X, C> =
         if (condition) orderBy(field) else this
 }
@@ -106,7 +108,7 @@ class TableColumn<
     
     /** Returns a new selection ordered by ascending [field].
     */
-    override fun orderBy(                                field: W.()->Field<W, AscendingColumn<*>>
+    override fun orderBy(                               field: W.()-> Field<W, AscendingColumn<*>>
     ): TableColumn<W, O, X, C> = TableColumn(
         table = table,
         selector = selector,
@@ -117,7 +119,7 @@ class TableColumn<
     
     /** Returns a new selection ordered by descending [field].
     */
-    override fun orderFlip(                              field: W.()->Field<W, AscendingColumn<*>>
+    override fun orderFlip(                             field: W.()-> Field<W, AscendingColumn<*>>
     ): TableColumn<W, O, X, C> = TableColumn(
         table = table,
         selector = selector,
@@ -140,8 +142,8 @@ class TableColumn<
     
     /** Returns a new selection ordered by [field] if [condition] is true.
     */
-    override fun orderIf(                            condition: Boolean,
-                                                         field: W.()->Field<W, AscendingColumn<*>>,
+    override fun orderIf(                           condition: Boolean,
+                                                        field: W.()-> Field<W, AscendingColumn<*>>,
     ): TableColumn<W, O, X, C> =
         if (condition) orderBy(field) else this
 }
@@ -168,7 +170,7 @@ class TableColPair<
     
     /** Returns a new selection ordered by ascending [field].
     */
-    override fun orderBy(                                field: W.()->Field<W, AscendingColumn<*>>
+    override fun orderBy(                               field: W.()-> Field<W, AscendingColumn<*>>
     ): TableColPair<W, O, X, A, B> = TableColPair(
         table = table,
         selectorA = selectorA,
@@ -180,7 +182,7 @@ class TableColPair<
     
     /** Returns a new selection ordered by descending [field].
     */
-    override fun orderFlip(                              field: W.()->Field<W, AscendingColumn<*>>
+    override fun orderFlip(                             field: W.()-> Field<W, AscendingColumn<*>>
     ): TableColPair<W, O, X, A, B> = TableColPair(
         table = table,
         selectorA = selectorA,
@@ -204,8 +206,8 @@ class TableColPair<
     
     /** Returns a new selection ordered by [field] if [condition] is true.
     */
-    override fun orderIf(                            condition: Boolean,
-                                                         field: W.()->Field<W, AscendingColumn<*>>,
+    override fun orderIf(                           condition: Boolean,
+                                                        field: W.()-> Field<W, AscendingColumn<*>>,
     ): TableColPair<W, O, X, A, B> =
         if (condition) orderBy(field) else this
 }

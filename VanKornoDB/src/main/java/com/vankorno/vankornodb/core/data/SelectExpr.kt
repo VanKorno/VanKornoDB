@@ -1,13 +1,7 @@
 /* SPDX-License-Identifier: MPL-2.0 */
-package com.vankorno.vankornodb.core.dsl
+package com.vankorno.vankornodb.core.data
 
 import com.vankorno.vankornodb.dbManagement.data.TypedColumn
-
-@DslMarker
-@Target(AnnotationTarget.CLASS, AnnotationTarget.TYPE)
-@Retention(AnnotationRetention.BINARY)
-annotation class DslInject
-
 
 /** Base class for column selection expressions in VanKorno DSL.
 */

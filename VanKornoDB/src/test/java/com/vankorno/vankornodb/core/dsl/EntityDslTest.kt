@@ -1,6 +1,9 @@
 package com.vankorno.vankornodb.core.dsl
 
 import com.vankorno.vankornodb.api.DbEntity
+import com.vankorno.vankornodb.core.data.Field
+import com.vankorno.vankornodb.core.data.raw
+import com.vankorno.vankornodb.core.dsl.util.subquery
 import com.vankorno.vankornodb.dbManagement.data.*
 import com.vankorno.vankornodb.dbManagement.migration.data.EntityVersionDsl
 import com.vankorno.vankornodb.dbManagement.migration.data._EntityVersion

@@ -1,7 +1,8 @@
 package com.vankorno.vankornodb.core.dsl
 
 import com.vankorno.vankornodb.api.DbEntity
-import com.vankorno.vankornodb.core.data.Subquery
+import com.vankorno.vankornodb.core.data.Field
+import com.vankorno.vankornodb.core.dsl.util.Subquery
 import com.vankorno.vankornodb.dbManagement.data.*
 
 internal class BuilderRow(override val id: Long) : DbEntity

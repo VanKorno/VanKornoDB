@@ -7,9 +7,9 @@ import com.vankorno.vankornodb.core.data.DbConstants._ID
 import com.vankorno.vankornodb.core.data.DbConstants._Name
 import com.vankorno.vankornodb.core.data.DbConstants.comma
 import com.vankorno.vankornodb.core.data.DbConstants.countAll
+import com.vankorno.vankornodb.core.data.raw
 import com.vankorno.vankornodb.core.dsl.builderTable
 import com.vankorno.vankornodb.core.dsl.query
-import com.vankorno.vankornodb.core.dsl.raw
 import org.junit.Assert
 import org.junit.Test
 

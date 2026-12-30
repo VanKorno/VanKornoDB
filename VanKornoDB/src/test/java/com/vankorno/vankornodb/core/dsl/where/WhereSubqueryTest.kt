@@ -2,9 +2,9 @@
 package com.vankorno.vankornodb.core.dsl.where
 
 import com.vankorno.vankornodb.core.data.DbConstants.comma
+import com.vankorno.vankornodb.core.data.raw
 import com.vankorno.vankornodb.core.dsl.builderTable
 import com.vankorno.vankornodb.core.dsl.query
-import com.vankorno.vankornodb.core.dsl.raw
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

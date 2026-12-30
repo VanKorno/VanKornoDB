@@ -2,12 +2,14 @@
 package com.vankorno.vankornodb.core.dsl
 
 import com.vankorno.vankornodb.core.data.DbConstants.comma
+import com.vankorno.vankornodb.core.data.DslInject
 import com.vankorno.vankornodb.core.data.ExtraDslHolder
+import com.vankorno.vankornodb.core.data.Field
 
 /** Receiver scope for configuring extra SQL query clauses (JOINs, GROUP BY, HAVING, LIMIT, OFFSET, custom endings).
 */
 @DslInject
-abstract class ExtraDsl<W> : DslWithIdAndRowId<W> {
+abstract class ExtraDsl<W> : com.vankorno.vankornodb.core.data.DslWithIdAndRowId<W> {
     internal val query = ExtraDslHolder()
     internal lateinit var context: DslContext<W>
     

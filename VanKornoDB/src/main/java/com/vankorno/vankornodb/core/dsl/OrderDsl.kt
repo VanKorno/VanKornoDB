@@ -4,13 +4,16 @@ package com.vankorno.vankornodb.core.dsl
 import com.vankorno.vankornodb.core.data.DbConstants.DESCENDING
 import com.vankorno.vankornodb.core.data.DbConstants.RANDOM
 import com.vankorno.vankornodb.core.data.DbConstants.comma
+import com.vankorno.vankornodb.core.data.DslInject
+import com.vankorno.vankornodb.core.data.Field
 import com.vankorno.vankornodb.core.data.OrderWhen
 import com.vankorno.vankornodb.dbManagement.data.AscendingColumn
 
 /** Receiver scope for building type-safe SQL ORDER BY clauses.
 */
 @DslInject
-abstract class OrderDsl<W, O : OrderDsl<W, O>> : DslWithIdAndRowId<W> {
+abstract class OrderDsl<W, O : OrderDsl<W, O>> :
+    com.vankorno.vankornodb.core.data.DslWithIdAndRowId<W> {
     internal val terms = mutableListOf<String>()
     internal val args = mutableListOf<String>()
     internal lateinit var nested: ()->O

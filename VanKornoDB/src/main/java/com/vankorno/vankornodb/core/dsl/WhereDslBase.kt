@@ -2,7 +2,7 @@
 package com.vankorno.vankornodb.core.dsl
 
 import com.vankorno.vankornodb.core.data.DbConstants.comma
-import com.vankorno.vankornodb.core.data.Subquery
+import com.vankorno.vankornodb.core.dsl.util.Subquery
 
 internal fun Any?.toWhereArg(): String = if (this is Boolean) (if (this) "1" else "0") else toString()
 

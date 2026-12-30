@@ -1,6 +1,8 @@
 /* SPDX-License-Identifier: MPL-2.0 */
 package com.vankorno.vankornodb.core.dsl
 
+import com.vankorno.vankornodb.core.data.ColumnSelector
+import com.vankorno.vankornodb.core.data.DslInject
 import com.vankorno.vankornodb.dbManagement.data.TypedColumn
 
 @DslInject

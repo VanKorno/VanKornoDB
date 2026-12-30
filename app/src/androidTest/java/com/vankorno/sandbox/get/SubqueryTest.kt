@@ -7,8 +7,8 @@ import com.vankorno.sandbox._entities.testEntity._TestEntity
 import com.vankorno.sandbox.getLabRats
 import com.vankorno.vankornodb.add.addEntities
 import com.vankorno.vankornodb.api.DbRuntime.dbh
-import com.vankorno.vankornodb.core.dsl.raw
-import com.vankorno.vankornodb.core.dsl.subquery
+import com.vankorno.vankornodb.core.data.raw
+import com.vankorno.vankornodb.core.dsl.util.subquery
 import com.vankorno.vankornodb.delete.clearTable
 import com.vankorno.vankornodb.get.getEntities
 import com.vankorno.vankornodb.get.tableExists

@@ -5,10 +5,10 @@ import android.content.ContentValues
 import android.database.sqlite.SQLiteDatabase
 import com.vankorno.vankornodb.api.Dbh
 import com.vankorno.vankornodb.core.data.DbConstants.RowID
+import com.vankorno.vankornodb.core.data.raw
 import com.vankorno.vankornodb.core.dsl.ExtraDsl
 import com.vankorno.vankornodb.core.dsl.OrderDsl
 import com.vankorno.vankornodb.core.dsl.TableColumn
-import com.vankorno.vankornodb.core.dsl.raw
 import com.vankorno.vankornodb.dbManagement.data.IntCol
 import com.vankorno.vankornodb.get.getNextInts
 import com.vankorno.vankornodb.get.useCursor

@@ -1,9 +1,14 @@
 /* SPDX-License-Identifier: MPL-2.0 */
 package com.vankorno.vankornodb.core.dsl
 
+import com.vankorno.vankornodb.core.data.ColumnSelector
 import com.vankorno.vankornodb.core.data.DbConstants.IN
 import com.vankorno.vankornodb.core.data.DbConstants.NOT_IN
-import com.vankorno.vankornodb.core.data.Subquery
+import com.vankorno.vankornodb.core.data.DslInject
+import com.vankorno.vankornodb.core.data.Field
+import com.vankorno.vankornodb.core.data.SelectExpr
+import com.vankorno.vankornodb.core.dsl.util.Subquery
+import com.vankorno.vankornodb.core.dsl.util.subquery
 import com.vankorno.vankornodb.dbManagement.data.*
 
 /** Receiver scope for building type-safe SQL `WHERE` predicates, subqueries, and existence checks.
@@ -36,7 +41,7 @@ import com.vankorno.vankornodb.dbManagement.data.*
  */
 @DslInject
 abstract class WhereDsl<W>(                                     private val context: DslContext<W>
-) : DslWithIdAndRowId<W> {
+) : com.vankorno.vankornodb.core.data.DslWithIdAndRowId<W> {
     
     /** Combines two column selection expressions into a list for multi-column projections.
     */

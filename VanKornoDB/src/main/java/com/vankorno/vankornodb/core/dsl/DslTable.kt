@@ -2,8 +2,11 @@
 package com.vankorno.vankornodb.core.dsl
 
 import com.vankorno.vankornodb.api.DbEntity
+import com.vankorno.vankornodb.core.data.ColumnSelector
+import com.vankorno.vankornodb.core.data.Field
 import com.vankorno.vankornodb.core.data.QueryWithArgs
-import com.vankorno.vankornodb.core.data.Subquery
+import com.vankorno.vankornodb.core.data.SelectExpr
+import com.vankorno.vankornodb.core.dsl.util.Subquery
 import com.vankorno.vankornodb.dbManagement.data.AscendingColumn
 import com.vankorno.vankornodb.dbManagement.data.TableInfo
 import com.vankorno.vankornodb.dbManagement.data.TypedColumn
@@ -54,7 +57,7 @@ open class MiniDslTable<out I : TableInfo<*>, W> internal constructor(
     
     /** Selects one schema descriptor for APIs that accept a typed column directly.
      */
-    fun <C : TypedColumn<*>> select(                                     column: W.()->Field<W, C>
+    fun <C : TypedColumn<*>> select(                                     column: W.()-> Field<W, C>
     ): C =
         selectionScope().column().definition
     
@@ -94,7 +97,7 @@ open class DslTable<
     
     /** Returns a table whose reads default to ascending order by [field].
      */
-    fun orderBy(                                         field: W.()->Field<W, AscendingColumn<*>>
+    fun orderBy(                                         field: W.()-> Field<W, AscendingColumn<*>>
     ): DslTable<I, W, O, X> {
         val selected = selectionScope().field()
         return DslTable(info, factory, orderFactory, extraFactory, { selected.by() }, tableLimit)
@@ -103,7 +106,7 @@ open class DslTable<
     
     /** Returns a table whose reads default to descending order by [field].
      */
-    fun orderFlip(                                       field: W.()->Field<W, AscendingColumn<*>>
+    fun orderFlip(                                       field: W.()-> Field<W, AscendingColumn<*>>
     ): DslTable<I, W, O, X> {
         val selected = selectionScope().field()
         return DslTable(info, factory, orderFactory, extraFactory, { selected.flip() }, tableLimit)
@@ -125,7 +128,7 @@ open class DslTable<
     /** Returns a table whose reads default to order by [field] if [condition] is true.
      */
     fun orderIf(                                     condition: Boolean,
-                                                         field: W.()->Field<W, AscendingColumn<*>>,
+                                                         field: W.()-> Field<W, AscendingColumn<*>>,
     ): DslTable<I, W, O, X> = if (condition) orderBy(field) else this
     
     
