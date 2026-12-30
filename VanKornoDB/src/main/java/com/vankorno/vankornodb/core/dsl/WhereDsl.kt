@@ -105,26 +105,43 @@ abstract class WhereDsl<W>(                                     private val cont
     )
     
     
-    infix fun Field<W, StrCol>.contains(value: String) = builder.condition(definition.name, " LIKE ", value.toWhereArg())
-    infix fun Field<W, StrCol>.notContains(value: String) = builder.condition(definition.name, " NOT LIKE ", value.toWhereArg())
-    infix fun Field<W, StrCol>.containsCol(other: Field<W, StrCol>) = builder.conditionRaw(definition.name, " LIKE ", other.definition.name)
-    infix fun Field<W, StrCol>.notContainsCol(other: Field<W, StrCol>) = builder.conditionRaw(definition.name, " NOT LIKE ", other.definition.name)
+    infix fun Field<W, StrCol>.contains(value: String) = like("%$value%")
+    infix fun Field<W, StrCol>.notContains(value: String) = notLike("%$value%")
     
-    fun Field<W, StrCol>.containsAny(vararg values: String) = likeValues(definition.name, values, true)
-    fun Field<W, StrCol>.notContainsAny(vararg values: String) = likeValues(definition.name, values, false)
+    infix fun Field<W, StrCol>.containsCol(                                other: Field<W, StrCol>
+    ) = builder.conditionRaw(
+        column = definition.name,
+        operator = " LIKE ",
+        otherColumn = "'%' || ${other.definition.name} || '%'"
+    )
+        
+    infix fun Field<W, StrCol>.notContainsCol(                             other: Field<W, StrCol>
+    ) = builder.conditionRaw(
+        column = definition.name,
+        operator = " NOT LIKE ",
+        otherColumn = "'%' || ${other.definition.name} || '%'"
+    )
+    
+    fun Field<W, StrCol>.containsAny(                                    vararg values: String
+    ) = likeAny(*Array(values.size) { "%${values[it]}%" })
+        
+    fun Field<W, StrCol>.notContainsAny(                                 vararg values: String
+    ) =
+        notLikeAny(*Array(values.size) { "%${values[it]}%" })
     
     fun Field<W, StrCol>.containsAnyCol(                           vararg others: Field<W, StrCol>
     ) = builder.multCompareRaw(
         column = definition.name,
         operator = " LIKE ",
-        otherCols = others.map { it.definition.name }.toTypedArray(),
+        otherCols = others.map { "'%' || ${it.definition.name} || '%'" }.toTypedArray(),
         positive = true
     )
+    
     fun Field<W, StrCol>.notContainsAnyCol(                        vararg others: Field<W, StrCol>
     ) = builder.multCompareRaw(
         column = definition.name,
         operator = " NOT LIKE ",
-        otherCols = others.map { it.definition.name }.toTypedArray(),
+        otherCols = others.map { "'%' || ${it.definition.name} || '%'" }.toTypedArray(),
         positive = false
     )
     
