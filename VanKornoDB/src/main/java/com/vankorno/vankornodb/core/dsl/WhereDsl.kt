@@ -104,28 +104,41 @@ abstract class WhereDsl<W>(                                     private val cont
         definition.name, "<=", other.definition.name
     )
     
-    infix fun Field<W, StrCol>.like(value: String) = builder.condition(definition.name, " LIKE ", value.toWhereArg())
-    infix fun Field<W, StrCol>.notLike(value: String) = builder.condition(definition.name, " NOT LIKE ", value.toWhereArg())
-    infix fun Field<W, StrCol>.likeCol(other: Field<W, StrCol>) = builder.conditionRaw(definition.name, " LIKE ", other.definition.name)
-    infix fun Field<W, StrCol>.notLikeCol(other: Field<W, StrCol>) = builder.conditionRaw(definition.name, " NOT LIKE ", other.definition.name)
     
-    fun Field<W, StrCol>.likeAny(vararg values: String) = likeValues(definition.name, values, true)
-    fun Field<W, StrCol>.notLikeAny(vararg values: String) = likeValues(definition.name, values, false)
+    infix fun Field<W, StrCol>.contains(value: String) = builder.condition(definition.name, " LIKE ", value.toWhereArg())
+    infix fun Field<W, StrCol>.notContains(value: String) = builder.condition(definition.name, " NOT LIKE ", value.toWhereArg())
+    infix fun Field<W, StrCol>.containsCol(other: Field<W, StrCol>) = builder.conditionRaw(definition.name, " LIKE ", other.definition.name)
+    infix fun Field<W, StrCol>.notContainsCol(other: Field<W, StrCol>) = builder.conditionRaw(definition.name, " NOT LIKE ", other.definition.name)
     
-    fun Field<W, StrCol>.likeAnyCol(                               vararg others: Field<W, StrCol>
+    fun Field<W, StrCol>.containsAny(vararg values: String) = likeValues(definition.name, values, true)
+    fun Field<W, StrCol>.notContainsAny(vararg values: String) = likeValues(definition.name, values, false)
+    
+    fun Field<W, StrCol>.containsAnyCol(                           vararg others: Field<W, StrCol>
     ) = builder.multCompareRaw(
         column = definition.name,
         operator = " LIKE ",
         otherCols = others.map { it.definition.name }.toTypedArray(),
         positive = true
     )
-    fun Field<W, StrCol>.notLikeAnyCol(                            vararg others: Field<W, StrCol>
+    fun Field<W, StrCol>.notContainsAnyCol(                        vararg others: Field<W, StrCol>
     ) = builder.multCompareRaw(
         column = definition.name,
         operator = " NOT LIKE ",
         otherCols = others.map { it.definition.name }.toTypedArray(),
         positive = false
     )
+    
+    
+    infix fun Field<W, StrCol>.like(value: String) = contains(value)
+    infix fun Field<W, StrCol>.notLike(value: String) = notContains(value)
+    infix fun Field<W, StrCol>.likeCol(other: Field<W, StrCol>) = containsCol(other)
+    infix fun Field<W, StrCol>.notLikeCol(other: Field<W, StrCol>) = notContainsCol(other)
+    
+    fun Field<W, StrCol>.likeAny(vararg values: String) = containsAny(*values)
+    fun Field<W, StrCol>.notLikeAny(vararg values: String) = notContainsAny(*values)
+    
+    fun Field<W, StrCol>.likeAnyCol(vararg others: Field<W, StrCol>) = containsAnyCol(*others)
+    fun Field<W, StrCol>.notLikeAnyCol(vararg others: Field<W, StrCol>) = notContainsAnyCol(*others)
     
     
     private fun Field<W, *>.compareAny(                                  operator: String,
@@ -185,7 +198,7 @@ abstract class WhereDsl<W>(                                     private val cont
     
     
     /** Correlates the selected inner and outer columns. With no projection, selects 1 for EXISTS.
-     */
+    */
     fun <
         I,
         T,
