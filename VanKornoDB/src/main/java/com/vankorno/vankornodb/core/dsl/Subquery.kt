@@ -3,7 +3,8 @@ package com.vankorno.vankornodb.core.dsl
 
 import com.vankorno.vankornodb.core.data.Subquery
 
-
+/** Constructs a standalone [Subquery] projection for the specified [columns] and optional query clauses.
+ */
 fun <W, O : OrderDsl<W, O>, X : ExtraDsl<W>> subquery(
                                                          columns: TableColumns<W, O, X, *>,
                                                          orderBy: O.()->Unit = columns.defaultOrder,
