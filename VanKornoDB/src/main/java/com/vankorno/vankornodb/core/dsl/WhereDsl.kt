@@ -6,8 +6,34 @@ import com.vankorno.vankornodb.core.data.DbConstants.NOT_IN
 import com.vankorno.vankornodb.core.data.Subquery
 import com.vankorno.vankornodb.dbManagement.data.*
 
-/** Receiver scope for building type-safe SQL WHERE conditions, subqueries, and existence checks.
-*/
+/** Receiver scope for building type-safe SQL `WHERE` predicates, subqueries, and existence checks.
+ *
+ * `WhereDsl` allows writing declarative Kotlin blocks that compile into parameterized SQL queries 
+ * with automatic parameter binding (`?`) to prevent SQL injection vulnerabilities.
+ *
+ * ### Key Features
+ *
+ * - **Basic & Column Comparisons**: Compare columns with static values or other table columns
+ *   using operators like [equal], [notEqual], [greater], [greaterEqual], [less], [lessEqual],
+ *   and their column-to-column equivalents ([equalCol], [greaterCol], etc.).
+ *
+ * - **Logical Grouping**: Expressions inside a block are joined by `AND` automatically.
+ *   Use [group], [and], and [or] to nest conditions with parentheses `(...)`.
+ *
+ * - **Substring & Pattern Matching**: Use [contains] / [notContains] (and their `*Any` / `*Col` variants)
+ *   for automatic substring search wrapped in `%` wildcards (`LIKE '%value%'`). Use [like] / [notLike]
+ *   for explicit SQL pattern matching.
+ *
+ * - **Set Membership (`IN` / `NOT IN`)**: Filter rows against arrays, lists, varargs, or subqueries using
+ *   [equalAny], [notEqualAny], and primitive helpers like [equalAnyOf].
+ *
+ * - **Subqueries & Existence Checks**: Construct scalar or set-based subqueries with [inSubquery],
+ *   correlated table subqueries with [subquery], and existence checks using [exists] and [notExists].
+ *
+ * - **Raw Escape Hatch**: Inject custom SQL fragments safely using [rawClause].
+ *
+ * @param W The entity-specific DSL receiver type extending `WhereDsl`.
+ */
 @DslInject
 abstract class WhereDsl<W>(                                     private val context: DslContext<W>
 ) : DslWithIdAndRowId<W> {
