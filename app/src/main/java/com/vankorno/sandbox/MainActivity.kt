@@ -13,13 +13,13 @@ import com.vankorno.sandbox.AppStart.logic.launchApp
 import com.vankorno.sandbox._entities.testEntity._TestEntity
 import com.vankorno.sandbox._navig.BackNav.goBack
 import com.vankorno.sandbox._ui.MainScaffold
-import com.vankorno.sandbox._ui.theme.AppColor
 import com.vankorno.sandbox._vm.VmShared
 import com.vankorno.vankornodb.api.DbRuntime.dbh
 import com.vankorno.vankornodb.get.tableExists
 import com.vankorno.vankornodb.newTable.createTable
 import com.vankorno.vankornohelpers.makeToast
 import com.vankorno.vankornohelpers.setWindowBackgroundColor
+import com.vankorno.vankornohelpers.values.IColor
 import com.vankorno.vankornohelpers.values.LibGlobals.actExists
 import com.vankorno.vankornohelpers.values.LibGlobals.actPaused
 import com.vankorno.vankornohelpers.values.LibGlobals.actRunning
@@ -45,7 +45,7 @@ class MainActivity : ComponentActivity() {
         
         enableEdgeToEdge()
         
-        setWindowBackgroundColor(this, AppColor.Background.argb)
+        setWindowBackgroundColor(this, IColor.Background)
         
         vm = ViewModelProvider(this)[VmShared::class.java]
         

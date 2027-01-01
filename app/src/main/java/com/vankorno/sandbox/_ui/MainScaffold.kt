@@ -20,7 +20,7 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import com.vankorno.sandbox.MainActivity.Companion.vm
 import com.vankorno.sandbox._navig.ScrHome
 import com.vankorno.sandbox._navig.Screen
-import com.vankorno.sandbox._ui.theme.AppColor
+import com.vankorno.sandbox._ui.theme.CColor
 import com.vankorno.sandbox._ui.theme.MainTheme
 import com.vankorno.vankornohelpers.values.LibLambdas.clearFocus
 import com.vankorno.vankornohelpers.values.LibLambdas.hideKeyboard
@@ -29,9 +29,9 @@ import com.vankorno.vankornohelpers.values.LibLambdas.showKeyboard
 val LocalScreen = compositionLocalOf<Screen> { ScrHome }
 
 @Composable
-fun MainScaffold(                                  statusBarColor: Color = AppColor.BlackSurf.color,
-                                                       typography: Typography = Typography(),
-                                                          content: @Composable ()->Unit,
+fun MainScaffold(                                         statusBarColor: Color = CColor.Black,
+                                                              typography: Typography = Typography(),
+                                                                 content: @Composable ()->Unit,
 ) {
     MainTheme(
         statusBarColor = statusBarColor,
@@ -42,7 +42,7 @@ fun MainScaffold(                                  statusBarColor: Color = AppCo
                 .windowInsetsPadding(
                     WindowInsets.systemBars.add(WindowInsets.ime)
                 ),
-            color = AppColor.Background.color
+            color = CColor.Background
         ) {
             KeyboardActions()
             

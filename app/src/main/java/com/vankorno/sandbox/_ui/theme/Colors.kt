@@ -1,59 +1,57 @@
 package com.vankorno.sandbox._ui.theme
 
 import androidx.compose.ui.graphics.Color
-import com.vankorno.vankornohelpers.values.LibColors.*
+import com.vankorno.vankornohelpers.values.IColor
 
-// functional colors
-private const val IntColorBackground = 0xFF151515.toInt()
-private const val IntColorSurfaceD = 0xFF2F2F2F.toInt()
-private const val IntColorTextField = 0xFF353535.toInt()
-private const val IntColorTextFieldDark = 0xFF2A2A2A.toInt()
-
-private const val IntColorWhiteText = 0xFFECECEC.toInt()
-
-private const val IntColorBlackSurf = 0xFF000000.toInt()
-private const val IntColorBlackSurfDisabled = 0x4D000000.toInt()
-private const val IntColorBlackSurfBorder = 0xFF5A5A5A.toInt()
-private const val IntColorBlackSurfBorderDisabled = 0x1AFFFFFF.toInt()
-
-
-
-enum class AppColor(                                                           val color: Color,
-                                                                                val argb: Int,
-) {
-    Background(Color(IntColorBackground), IntColorBackground),
-    Surface(Color(IntColorSurfaceD), IntColorSurfaceD),
-    TextField(Color(IntColorTextField), IntColorTextField),
-    TextFieldDark(Color(IntColorTextFieldDark), IntColorTextFieldDark),
+object CColor {
+    val Background = Color(IColor.Background)
+    val Surface = Color(IColor.Surface)
+    val TextField = Color(IColor.TextField)
+    val TextFieldDark = Color(IColor.TextFieldDark)
+    val WhiteText = Color(IColor.WhiteText)
+    val BlackSurfDisabled = Color(IColor.BlackSurfDisabled)
+    val BlackSurfBorder = Color(IColor.BlackSurfBorder)
+    val BlackSurfBorderDisabled = Color(IColor.BlackSurfBorderDisabled)
+    val BlackScrim = Color(IColor.BlackT90)
     
-    WhiteText(Color(IntColorWhiteText), IntColorWhiteText),
-    BlackSurf(Color(IntColorBlackSurf), IntColorBlackSurf),
-    BlackSurfDisabled(Color(IntColorBlackSurfDisabled), IntColorBlackSurfDisabled),
-    BlackSurfBorder(Color(IntColorBlackSurfBorder), IntColorBlackSurfBorder),
-    BlackSurfBorderDisabled(Color(IntColorBlackSurfBorderDisabled), IntColorBlackSurfBorderDisabled),
+    val Black = Color(IColor.Black)
+    val Grey = Color(IColor.Grey)
+    val Red = Color(IColor.Red)
+    val Pink = Color(IColor.Pink)
+    val Magenta = Color(IColor.Magenta)
+    val Violet = Color(IColor.Violet)
+    val Blue = Color(IColor.Blue)
+    val BlueLight = Color(IColor.BlueLight)
+    val Green = Color(IColor.Green)
+    val GreenLight = Color(IColor.GreenLight)
+    val Olive = Color(IColor.Olive)
+    val Brown = Color(IColor.Brown)
+    val Yellow = Color(IColor.Yellow)
+    val Avocado = Color(IColor.Avocado)
+    val Orange = Color(IColor.Orange)
+    val Cyan = Color(IColor.Cyan)
     
-    BlackScrim(Color(BlackT90), BlackT90),
-}
-
-
-enum class AccentColor(                                                        val color: Color,
-                                                                                val argb: Int,
-) {
-    Black(Color(PlainBlack), PlainBlack),
-    Grey(Color(PlainGrey), PlainGrey),
+    val GlassBlack = Color(IColor.GlassBlack)
+    val GlassGrey = Color(IColor.GlassGrey)
+    val GlassRed = Color(IColor.GlassRed)
+    val GlassPink = Color(IColor.GlassPink)
+    val GlassMagenta = Color(IColor.GlassMagenta)
+    val GlassViolet = Color(IColor.GlassViolet)
+    val GlassBlue = Color(IColor.GlassBlue)
+    val GlassBlueLight = Color(IColor.GlassBlueLight)
+    val GlassGreen = Color(IColor.GlassGreen)
+    val GlassGreenLight = Color(IColor.GlassGreenLight)
+    val GlassOlive = Color(IColor.GlassOlive)
+    val GlassBrown = Color(IColor.GlassBrown)
+    val GlassYellow = Color(IColor.GlassYellow)
+    val GlassAvocado = Color(IColor.GlassAvocado)
+    val GlassOrange = Color(IColor.GlassOrange)
+    val GlassCyan = Color(IColor.GlassCyan)
     
-    Red(Color(PlainRed), PlainRed),
-    Pink(Color(PlainPink), PlainPink),
-    Magenta(Color(PlainMagenta), PlainMagenta),
-    Violet(Color(PlainViolet), PlainViolet),
-    Blue(Color(PlainBlueDark), PlainBlueDark),
-    LightBlue(Color(PlainBlueLight), PlainBlueLight),
-    Green(Color(PlainGreenDark), PlainGreenDark),
-    LightGreen(Color(PlainGreenLight), PlainGreenLight),
-    Olive(Color(PlainOlive), PlainOlive),
-    Brown(Color(PlainBrown), PlainBrown),
-    Yellow(Color(PlainYellow), PlainYellow),
-    Avocado(Color(PlainAvocado), PlainAvocado),
-    Orange(Color(PlainOrange), PlainOrange),
-    Cyan(Color(PlainCyan), PlainCyan),
+    val BlackT30 = Color(IColor.BlackT30)
+    val BlackT90 = Color(IColor.BlackT90)
+    val GreyDark = Color(IColor.GreyDark)
+    val GreyText = Color(IColor.GreyText)
+    val WhiteTransp = Color(IColor.WhiteTransp)
+    val BtnColor = Color(IColor.BtnColor)
 }

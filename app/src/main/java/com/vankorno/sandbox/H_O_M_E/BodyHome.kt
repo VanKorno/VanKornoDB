@@ -25,8 +25,7 @@ import com.vankorno.sandbox._navig.ScrPlayground
 import com.vankorno.sandbox._navig.Screen
 import com.vankorno.sandbox._ui.composables.LargeBtn
 import com.vankorno.sandbox._ui.composables.Spa_______________cer
-import com.vankorno.sandbox._ui.theme.AccentColor
-import com.vankorno.sandbox._ui.theme.AppColor
+import com.vankorno.sandbox._ui.theme.CColor
 
 
 @Composable
@@ -41,18 +40,18 @@ fun BodyHome() {
 
 @Composable
 private fun NavBtns() {
-    NavBtn(ScrPlayground, "Playground", AccentColor.Pink)
+    NavBtn(ScrPlayground, "Playground", CColor.Pink)
     
-    NavBtn(ScrDbBrowser, "DB Browser", AccentColor.Green)
+    NavBtn(ScrDbBrowser, "DB Browser", CColor.Green)
 }
 
 
 @Composable
-private fun NavBtn(                                                         targetScr: Screen,
-                                                                                 text: String,
-                                                                          accentColor: AccentColor,
+private fun NavBtn(                                                            targetScr: Screen,
+                                                                                    text: String,
+                                                                                   color: Color,
 ) {
-    LargeBtn(text, accentColor) { goToScreen(targetScr) }
+    LargeBtn(text, color) { goToScreen(targetScr) }
 }
 
 
@@ -65,7 +64,7 @@ private fun DbInfoSection() {
         Modifier
             .fillMaxWidth()
             .padding(vertical = 15.dp, horizontal = 30.dp) // TODO Merge
-            .background(AppColor.Surface.color)
+            .background(CColor.Surface)
             .padding(vertical = 18.dp, horizontal = 12.dp)
         ,
         horizontalAlignment = Alignment.CenterHorizontally,

@@ -22,8 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.vankorno.sandbox.MainActivity.Companion.vm
 import com.vankorno.sandbox._ui.composables.Spa_______________cer
-import com.vankorno.sandbox._ui.theme.AccentColor
-import com.vankorno.sandbox._ui.theme.AppColor
+import com.vankorno.sandbox._ui.theme.CColor
 import kotlin.math.ceil
 
 
@@ -57,14 +56,14 @@ fun BodyTable(                                                          columns:
         Column(Modifier.fillMaxSize()) {
             Row(
                 Modifier.fillMaxWidth()
-                    .background(AccentColor.Blue.color)
+                    .background(CColor.Blue)
             ) {
                 pageTypes.forEach { type ->
                     Text(
                         type,
                         modifier = Modifier
                             .weight(1f)
-                            .border(1.dp, AppColor.Background.color)
+                            .border(1.dp, CColor.Background)
                         ,
                         color = Color.White,
                         fontSize = 9.sp,
@@ -76,14 +75,14 @@ fun BodyTable(                                                          columns:
             }
             Row(
                 Modifier.fillMaxWidth()
-                    .background(AccentColor.Yellow.color)
+                    .background(CColor.Yellow)
             ) {
                 pageColumns.forEach { col ->
                     Text(
                         col,
                         modifier = Modifier
                             .weight(1f)
-                            .border(1.dp, AppColor.Background.color)
+                            .border(1.dp, CColor.Background)
                             .padding(4.dp)
                         ,
                         color = Color.White,

@@ -16,7 +16,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.unit.dp
-import com.vankorno.vankornohelpers.values.LibColors.GlassBlack
+import com.vankorno.vankornohelpers.values.IColor.GlassBlack
 import com.vankorno.vankornohelpers.values.LibLambdas.hideKeyboard
 
 

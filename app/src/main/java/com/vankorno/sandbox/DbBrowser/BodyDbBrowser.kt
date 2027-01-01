@@ -24,7 +24,7 @@ import com.vankorno.sandbox._navig.Navigator.goToScreen
 import com.vankorno.sandbox._navig.ScrTable
 import com.vankorno.sandbox._navig.ScreenUpdater.updateScreen
 import com.vankorno.sandbox._ui.composables.Spa_______________cer
-import com.vankorno.sandbox._ui.theme.AccentColor
+import com.vankorno.sandbox._ui.theme.CColor
 import com.vankorno.vankornodb.api.DbRuntime.dbh
 import com.vankorno.vankornodb.delete.deleteTable
 
@@ -41,7 +41,7 @@ fun BodyDbBrowser() {
     Spa_______________cer(lessSpace)
     
     internalTables.forEach { table ->
-        TableBtn(table, AccentColor.LightGreen.color, true)
+        TableBtn(table, CColor.GreenLight, true)
     }
     Spa_______________cer(moreSpace)
     
@@ -51,7 +51,7 @@ fun BodyDbBrowser() {
     Spa_______________cer(lessSpace)
     
     appTables.forEach { table ->
-        TableBtn(table, AccentColor.LightBlue.color)
+        TableBtn(table, CColor.BlueLight)
     }
     
     

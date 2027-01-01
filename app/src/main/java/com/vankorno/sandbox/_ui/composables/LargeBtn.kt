@@ -19,18 +19,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.vankorno.sandbox._ui.theme.AccentColor
 
 
 @Composable
-fun LargeBtn(                                                                 text: String,
-                                                                       accentColor: AccentColor,
-                                                                           onClick: ()->Unit,
+fun LargeBtn(                                                                       text: String,
+                                                                                   color: Color,
+                                                                                 onClick: ()->Unit,
 ) {
     Column(
         Modifier.fillMaxWidth()
             .padding(vertical = 15.dp, horizontal = 30.dp)
-            .background(accentColor.color, RoundedCornerShape(15.dp))
+            .background(color, RoundedCornerShape(15.dp))
             .clickable(
                 onClick = onClick
             )

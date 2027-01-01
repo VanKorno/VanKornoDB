@@ -20,7 +20,7 @@ import com.vankorno.sandbox._navig.Navigator.goToScreen
 import com.vankorno.sandbox._navig.ScrDbBrowser
 import com.vankorno.sandbox._ui.composables.LargeBtn
 import com.vankorno.sandbox._ui.composables.Spa_______________cer
-import com.vankorno.sandbox._ui.theme.AccentColor
+import com.vankorno.sandbox._ui.theme.CColor
 import com.vankorno.vankornodb.add.addEntities
 import com.vankorno.vankornodb.api.DbRuntime.dbh
 import com.vankorno.vankornodb.delete.deleteTables
@@ -40,7 +40,7 @@ fun BodyPlayground() {
     
     LargeBtn(
         "Create 1000 tables of TestEntity",
-        AccentColor.Red,
+        CColor.Red,
     ) {
         val tables = Array(1000) {
             _TestEntity.tableNamed(TestTableName + it)
@@ -51,7 +51,7 @@ fun BodyPlayground() {
     
     LargeBtn(
         "Delete all app-level tables",
-        AccentColor.Brown,
+        CColor.Brown,
     ) {
         val appTables = dbh.getAppTableNames().toTypedArray()
         dbh.deleteTables(*appTables)
